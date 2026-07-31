@@ -91,7 +91,11 @@
       <p>La drive unit (DU) d'un vélo à assistance électrique est caractérisée isolément par analyse de sensibilité statique, direction par direction, avec validation croisée par analyse modale. Elle est ensuite réintégrée dans l'assemblage complet par sous-structuration Abaqus, sous le chargement pédalier normatif ISO 4210‑6.</p>
       <p>Cette démarche permet de décomposer la déformation réelle entre contribution du cadre et contribution propre de la DU, et d'orienter objectivement le choix du composant à renforcer en priorité.</p>
     </div>
-    <div class="abstract-img"><img src="poster-du-cao-velo.png" alt="Modèle simplifié de la drive unit" style="max-width:100%;max-height:100%;object-fit:contain;"></div>
+    <div class="abstract-img" style="aspect-ratio:310/107;"><img src="poster-du-cao-velo.png" alt="Modèle simplifié de la drive unit" style="width:100%;height:100%;object-fit:contain;"></div>
+  </div>
+
+  <div style="border:1px solid var(--line-strong);background:var(--panel-2);padding:8px 12px;margin-bottom:10px;font-size:9.5px;color:var(--text-dim);">
+    <span style="font-family:var(--mono);font-size:8.5px;color:var(--text-faint);letter-spacing:0.05em;">MÉTHODOLOGIE GÉNÉRIQUE</span> — Méthodologie issue d'une mission chez Bosch eBike Systems. Les données du projet sont confidentielles : la méthode et les paramètres normatifs (ISO 4210‑6) sont réels, mais les valeurs (rigidités, torseurs d'effort) ne viennent pas du projet d'origine.
   </div>
 
   <section class="block" style="margin-bottom:10px;padding:9px 14px;">
@@ -106,6 +110,7 @@
           <li><b style="color:var(--text)">→ 10 modes de déformation analysés</b></li>
         </ul>
         <div class="formula-box">Principe : plus une direction est souple en statique, plus sa fréquence propre associée est basse en modal.</div>
+        <p style="margin-top:5px;">Périmètre limité aux composants structurants (carter principal + sous-composant interne), représentant <b style="color:var(--text)">80 à 90%</b> de la rigidité globale — validé par comparaison statique linéaire/non linéaire, écart <b style="color:var(--text)">&lt; 10%</b> sur la contrainte max à la déformation correspondant à la limite élastique.</p>
       </div>
       <table class="mini">
         <tr><th>Mode</th><th>Direction dominante</th></tr>
@@ -128,12 +133,27 @@
         <tr><td class="label">Inclinaison</td><td>7,5° / plan cadre</td></tr>
         <tr><td class="label">Mode</td><td>Alterné droite/gauche</td></tr>
       </table>
-      <div class="img-slot"><img src="poster-du-schema-norme.png" alt="Configurations de chargement unitaire" style="width:100%;height:100%;object-fit:contain;"></div>
+      <div class="img-slot" style="aspect-ratio:280/160;padding:8px;">
+        <svg viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <line x1="20" y1="130" x2="260" y2="130" stroke="#3A4149" stroke-width="1"/>
+          <circle cx="90" cy="90" r="5" fill="none" stroke="#4FB8C4" stroke-width="1.5"/>
+          <line x1="90" y1="90" x2="150" y2="50" stroke="#8B93A1" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="150" cy="50" r="3" fill="#E8A33D"/>
+          <line x1="150" y1="50" x2="140" y2="90" stroke="#5B6371" stroke-width="1" stroke-dasharray="2,2"/>
+          <line x1="150" y1="50" x2="130" y2="80" stroke="#E8A33D" stroke-width="2" marker-end="url(#arrF)"/>
+          <defs><marker id="arrF" markerWidth="7" markerHeight="7" refX="5" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#E8A33D"/></marker></defs>
+          <text x="105" y="70" font-family="IBM Plex Mono" font-size="9" fill="#E8A33D">F₁</text>
+          <text x="152" y="45" font-family="IBM Plex Mono" font-size="8" fill="#8B93A1">7,5°</text>
+          <text x="60" y="102" font-family="IBM Plex Mono" font-size="8" fill="#4FB8C4">axe pédalier</text>
+          <text x="20" y="20" font-family="IBM Plex Mono" font-size="8" fill="#5B6371">SCHÉMA REDESSINÉ — GÉOMÉTRIE GÉNÉRIQUE ÉQUIVALENTE</text>
+        </svg>
+      </div>
     </section>
 
     <section class="block">
       <h2>Modélisation & Assemblage</h2>
-      <p>Modèle EF complet → zones d'interface (cadre/DU, pédalier) → superéléments → assemblage global (Beam/Translator, 4 points de fixation).</p>
+      <p>Modèle EF complet → zones d'interface (cadre/DU, pédalier) → condensation en superéléments (N nœuds, K ddl → 4 nœuds de rétention) → assemblage global.</p>
+      <p style="margin-top:4px;">Connexion aux points de fixation : <b style="color:var(--text)">Beam</b> (liaison rigide, tous les CORM contraints) ou <b style="color:var(--text)">Translator</b> (liaison glissante, un degré de translation libre — pour représenter le jeu du montage réel).</p>
       <h3>Trois cas d'étude</h3>
       <ul>
         <li><b style="color:var(--text)">Flexible</b> — {cadre + DU} déformable</li>
@@ -152,8 +172,10 @@
       <p>Comparaison flexible/rigide à chargement identique — le cas rigide surestime les efforts transmis à la DU, en supprimant toute compliance côté cadre.</p>
       <p>Résultats lus hors zones de liaison (Saint‑Venant : perturbées par le couplage idéalisé).</p>
       <div class="case-grid">
-        <div class="case-card"><div class="img-slot"><img src="poster-du-cas-flexible.png" alt="Cas flexible" style="width:100%;height:100%;object-fit:contain;"></div><div class="cap">{Cadre + DU} déf.</div></div>
-        <div class="case-card"><div class="img-slot"><img src="poster-du-cas-rigide.png" alt="Cas rigide" style="width:100%;height:100%;object-fit:contain;"></div><div class="cap">Cadre rigide</div></div>
+        <div class="case-card"><div class="img-slot" style="aspect-ratio:377/271;">
+          <img src="poster-du-cas-flexible.png" alt="Cas flexible" style="width:100%;height:100%;object-fit:contain;"></div><div class="cap">{Cadre + DU} déf.</div></div>
+        <div class="case-card"><div class="img-slot" style="aspect-ratio:387/317;">
+          <img src="poster-du-cas-rigide.png" alt="Cas rigide" style="width:100%;height:100%;object-fit:contain;"></div><div class="cap">Cadre rigide</div></div>
       </div>
     </section>
   </div>
@@ -183,6 +205,24 @@
         </svg>
       </div>
       <p style="align-self:center;">Exemple illustratif de lecture : répartition en % de la déformation totale entre contribution du cadre (bleu) et de la drive unit (rouge), pour chacune des trois directions de sollicitation.<br><br>Pour chaque direction, le composant représentant la plus grande part de la déformation totale est désigné comme le facteur limitant — c'est lui qu'il convient de renforcer en priorité pour réduire le déplacement global observé.</p>
+    </div>
+  </section>
+
+  <section class="block" style="margin-bottom:10px;padding:9px 14px;">
+    <h2 style="margin-bottom:6px;">Recommandations de conception</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+      <div style="background:var(--panel-2);border:1px solid var(--line-strong);padding:8px 10px;">
+        <span style="font-family:var(--mono);font-size:8px;color:var(--bg);background:var(--accent);display:inline-block;padding:1.5px 6px;margin-bottom:5px;">CADRE LIMITANT</span>
+        <p>Renfort du cadre (nervures, épaississement local aux points de fixation).</p>
+      </div>
+      <div style="background:var(--panel-2);border:1px solid var(--line-strong);padding:8px 10px;">
+        <span style="font-family:var(--mono);font-size:8px;color:var(--bg);background:var(--accent);display:inline-block;padding:1.5px 6px;margin-bottom:5px;">DU LIMITANTE</span>
+        <p>Renfort du carter moteur (nervurage interne, épaisseur des parois).</p>
+      </div>
+      <div style="background:var(--panel-2);border:1px solid var(--line-strong);padding:8px 10px;">
+        <span style="font-family:var(--mono);font-size:8px;color:var(--bg);background:var(--accent);display:inline-block;padding:1.5px 6px;margin-bottom:5px;">CONTRIBUTION ÉQUILIBRÉE</span>
+        <p>Arbitrage selon les contraintes de masse et de coût.</p>
+      </div>
     </div>
   </section>
 
