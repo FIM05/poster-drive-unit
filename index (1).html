@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poster — Étude Drive Unit VAE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14171C; --panel:#1B1F26; --panel-2:#20252D;
+    --line:#2A3038; --line-strong:#3A4149;
+    --text:#E8EAED; --text-dim:#8B93A1; --text-faint:#5B6371;
+    --accent:#E8A33D; --cool:#4FB8C4; --force:#D6564A;
+    --display:'Space Grotesk',sans-serif; --body:'IBM Plex Sans',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#0B0D10;display:flex;justify-content:center;padding:24px 16px;font-family:var(--body);}
+  .poster{
+    width:1300px;max-width:100%;background:var(--bg);color:var(--text);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 54px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 54px);
+    padding:26px 30px 20px;
+  }
+  .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px;gap:20px;}
+  .id-block{font-family:var(--mono);font-size:10px;color:var(--text-dim);line-height:1.5;white-space:nowrap;}
+  .id-block b{color:var(--text);}
+  .brand{font-family:var(--mono);font-size:9.5px;color:var(--text-faint);letter-spacing:0.06em;margin-bottom:4px;}
+  .brand b{color:var(--accent);}
+  h1{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.2;letter-spacing:-0.01em;}
+  h1 em{font-style:normal;color:var(--accent);}
+
+  .abstract{display:grid;grid-template-columns:2.1fr 1fr;gap:16px;background:var(--panel);border:1px solid var(--line);padding:12px 14px;margin-bottom:12px;}
+  .abstract .tag{font-family:var(--mono);font-size:9px;color:var(--accent);letter-spacing:0.06em;margin-bottom:5px;display:block;}
+  .abstract p{font-size:10.5px;color:var(--text-dim);line-height:1.45;}
+  .abstract b{color:var(--text);}
+  .abstract-img{background:var(--panel-2);border:1px dashed var(--line-strong);display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-family:var(--mono);font-size:9px;text-align:center;padding:6px;}
+
+  .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;}
+  section.block{background:var(--panel);border:1px solid var(--line);padding:12px 14px;}
+  section.block h2{font-family:var(--display);font-size:12.5px;font-weight:600;margin-bottom:8px;color:var(--accent);}
+  section.block h3{font-family:var(--display);font-size:10.5px;font-weight:600;margin:8px 0 4px;}
+  section.block p, section.block li{font-size:10px;color:var(--text-dim);line-height:1.42;}
+  section.block ul{margin-left:13px;}
+  section.block li{margin-bottom:2px;}
+
+  table.mini{width:100%;border-collapse:collapse;font-size:9.5px;margin:6px 0;}
+  table.mini th{text-align:left;font-family:var(--mono);font-size:8px;color:var(--text-faint);padding:3px 5px;border-bottom:1px solid var(--line-strong);text-transform:uppercase;}
+  table.mini td{padding:3.5px 5px;border-bottom:1px solid var(--line);color:var(--text-dim);font-family:var(--mono);}
+  table.mini td.label{color:var(--text);font-family:var(--body);}
+
+  .img-slot{aspect-ratio:16/9;border:1px dashed var(--line-strong);background:var(--panel-2);display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-family:var(--mono);font-size:8.5px;text-align:center;padding:6px;margin:6px 0;}
+
+  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0;}
+  .case-card{background:var(--panel-2);border:1px solid var(--line-strong);padding:6px;text-align:center;}
+  .case-card .cap{font-family:var(--mono);font-size:8px;color:var(--cool);margin-top:4px;}
+  .case-card .img-slot{aspect-ratio:1.3/1;margin:0;}
+
+  .formula-box{background:var(--panel-2);border-left:2px solid var(--cool);padding:6px 8px;font-family:var(--mono);font-size:9px;color:var(--cool);margin-top:6px;}
+
+  .results-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:12px;}
+  .results-strip .rc{background:var(--panel-2);padding:9px 12px;}
+  .results-strip .rc .tag{font-family:var(--mono);font-size:8px;color:var(--bg);background:var(--accent);display:inline-block;padding:1.5px 6px;margin-bottom:5px;}
+  .results-strip .rc p{font-size:9.5px;color:var(--text-dim);line-height:1.4;}
+
+  .skills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+  .pill{font-family:var(--mono);font-size:9px;color:var(--text-dim);border:1px solid var(--line-strong);padding:3.5px 9px;}
+
+  .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;}
+  .foot p{font-family:var(--mono);font-size:9px;color:var(--text-faint);}
+  .status{font-family:var(--mono);font-size:9px;color:var(--text-faint);border:1px solid var(--line-strong);padding:3px 8px;}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="top">
+    <div>
+      <h1>Caractérisation de la rigidité d'une Drive Unit de VAE, <em>puis validation par le chargement normatif</em></h1>
+    </div>
+    <div class="id-block">
+      Ingénieur Calcul Mécanique<br>
+      <b>Malick FANNY</b>
+    </div>
+  </div>
+
+  <div class="abstract">
+    <div>
+      <span class="tag">ABSTRACT</span>
+      <p>La drive unit (DU) d'un vélo à assistance électrique est caractérisée isolément par analyse de sensibilité statique, direction par direction, avec validation croisée par analyse modale. Elle est ensuite réintégrée dans l'assemblage complet par sous-structuration Abaqus, sous le chargement pédalier normatif ISO 4210‑6.</p>
+      <p>Cette démarche permet de décomposer la déformation réelle entre contribution du cadre et contribution propre de la DU, et d'orienter objectivement le choix du composant à renforcer en priorité.</p>
+    </div>
+    <div class="abstract-img">VUE CAO DRIVE UNIT + VÉLO<br>À insérer</div>
+  </div>
+
+  <section class="block" style="margin-bottom:10px;padding:9px 14px;">
+    <h2 style="margin-bottom:6px;">Partie 1 — Sensibilité statique & validation croisée modale (DU isolée)</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div>
+        <p>Déplacements/rotations unitaires imposés successivement sur les 6 DDL (3 translations + 3 rotations), pour extraire la rigidité (k = Réaction / déplacement imposé) associée à chacun et établir la hiérarchie des sollicitations les plus critiques.</p>
+        <ul style="margin-left:13px;margin-top:4px;">
+          <li>6 DDL × 2 sens (+/−) = 12 directions de base</li>
+          <li>Non symétriques (asymétrie de géométrie de la DU)</li>
+          <li>2 directions non physiquement réalisables</li>
+          <li><b style="color:var(--text)">→ 10 modes de déformation analysés</b></li>
+        </ul>
+        <div class="formula-box">Principe : plus une direction est souple en statique, plus sa fréquence propre associée est basse en modal.</div>
+      </div>
+      <table class="mini">
+        <tr><th>Mode</th><th>Direction dominante</th></tr>
+        <tr><td class="label">1</td><td>Direction la plus souple</td></tr>
+        <tr><td class="label">2</td><td>Direction intermédiaire</td></tr>
+        <tr><td class="label">3</td><td>Direction la plus raide</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <div style="font-family:var(--display);font-size:12.5px;font-weight:600;color:var(--accent);margin:0 2px 6px;">Partie 2 — Intégration dans l'assemblage complet</div>
+  <div class="cols3">
+    <section class="block">
+      <h2>Configuration de la norme</h2>
+      <table class="mini">
+        <tr><th>Paramètre</th><th>Valeur</th></tr>
+        <tr><td class="label">Catégorie</td><td>Mountain Bike</td></tr>
+        <tr><td class="label">Effort F₁</td><td>— N (ISO 4210‑6 Tab.3)</td></tr>
+        <tr><td class="label">Application</td><td>150 mm axe pédalier</td></tr>
+        <tr><td class="label">Inclinaison</td><td>7,5° / plan cadre</td></tr>
+        <tr><td class="label">Mode</td><td>Alterné droite/gauche</td></tr>
+      </table>
+      <div class="img-slot">SCHÉMA MONTAGE NORMATIF<br>À insérer</div>
+    </section>
+
+    <section class="block">
+      <h2>Modélisation & Assemblage</h2>
+      <p>Modèle EF complet → zones d'interface (cadre/DU, pédalier) → superéléments → assemblage global (Beam/Translator, 4 points de fixation).</p>
+      <h3>Trois cas d'étude</h3>
+      <ul>
+        <li><b style="color:var(--text)">Flexible</b> — {cadre + DU} déformable</li>
+        <li><b style="color:var(--text)">Rigide</b> — cadre infiniment rigide</li>
+        <li><b style="color:var(--text)">Δ</b> — écart, effet propre du cadre</li>
+      </ul>
+      <div class="formula-box" style="font-size:8px;line-height:1.6;">
+        Δ = δ_flex − δ_rigide<br>
+        %Cadre = Δ / δ_flex<br>
+        %DU = δ_rigide / δ_flex
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Validation croisée cadre</h2>
+      <p>Comparaison flexible/rigide à chargement identique — le cas rigide surestime les efforts transmis à la DU, en supprimant toute compliance côté cadre.</p>
+      <p>Résultats lus hors zones de liaison (Saint‑Venant : perturbées par le couplage idéalisé).</p>
+      <div class="case-grid">
+        <div class="case-card"><div class="img-slot">FLEXIBLE<br>À insérer</div><div class="cap">{Cadre + DU} déf.</div></div>
+        <div class="case-card"><div class="img-slot">RIGIDE<br>À insérer</div><div class="cap">Cadre rigide</div></div>
+      </div>
+    </section>
+  </div>
+
+
+  <section class="block" style="margin-bottom:10px;padding:9px 14px;">
+    <h2 style="margin-bottom:6px;">Décomposition par direction</h2>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:center;">
+      <div class="img-slot" style="aspect-ratio:480/150;margin:0;">
+        <svg viewBox="0 0 480 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <line x1="60" y1="190" x2="420" y2="190" stroke="#3A4149" stroke-width="1"/>
+          <rect x="90" y="70" width="60" height="120" fill="#4FB8C4" opacity="0.75"/>
+          <rect x="90" y="40" width="60" height="30" fill="#D6564A" opacity="0.75"/>
+          <text x="120" y="207" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8B93A1">Torsion</text>
+          <rect x="210" y="100" width="60" height="90" fill="#4FB8C4" opacity="0.75"/>
+          <rect x="210" y="55" width="60" height="45" fill="#D6564A" opacity="0.75"/>
+          <text x="240" y="207" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8B93A1">Flexion</text>
+          <rect x="330" y="150" width="60" height="40" fill="#4FB8C4" opacity="0.75"/>
+          <rect x="330" y="60" width="60" height="90" fill="#D6564A" opacity="0.75"/>
+          <text x="360" y="207" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#8B93A1">Traction</text>
+          <g font-family="IBM Plex Mono" font-size="10">
+            <rect x="60" y="215" width="10" height="10" fill="#4FB8C4" opacity="0.75"/>
+            <text x="76" y="224" fill="#8B93A1">% Cadre</text>
+            <rect x="160" y="215" width="10" height="10" fill="#D6564A" opacity="0.75"/>
+            <text x="176" y="224" fill="#8B93A1">% Drive unit</text>
+          </g>
+        </svg>
+      </div>
+      <p style="align-self:center;">Exemple illustratif de lecture : répartition en % de la déformation totale entre contribution du cadre (bleu) et de la drive unit (rouge), pour chacune des trois directions de sollicitation.<br><br>Pour chaque direction, le composant représentant la plus grande part de la déformation totale est désigné comme le facteur limitant — c'est lui qu'il convient de renforcer en priorité pour réduire le déplacement global observé.</p>
+    </div>
+  </section>
+
+  <div class="skills">
+    <span class="pill">Abaqus</span>
+    <span class="pill">Analyse de sensibilité statique et modale</span>
+    <span class="pill">Sous-structuration</span>
+    <span class="pill">Chargement normatif ISO 4210-6</span>
+    <span class="pill">Décomposition de contributions</span>
+    <span class="pill">Scripts Python (pré/post-traitement)</span>
+  </div>
+
+
+</div>
+</body>
+</html>
